@@ -1,0 +1,130 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
+public class TableGeneratorGUI extends JFrame {
+
+    private JTextField linhasField;
+    private JTextField colunasField;
+    private JPanel tablePanel;
+    private ArrayList<JLabel> labels; // Para armazenar os JLabels da tabela
+
+    public TableGeneratorGUI() {
+        // Configurações básicas da janela
+        setTitle("Criador de Tabela Dinâmica");
+        setSize(600, 500); // Tamanho inicial da janela
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null); // Centraliza a janela na tela
+
+        // Inicializa o ArrayList de JLabels
+        labels = new ArrayList<>();
+
+        // Painel principal que usa BorderLayout
+        JPanel mainPanel = new JPanel(new BorderLayout());
+        add(mainPanel);
+
+        // --- Painel de Entrada de Dados (Norte do BorderLayout) ---
+        JPanel inputPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10)); // Centraliza e dá espaçamento
+        
+        inputPanel.add(new JLabel("Número de Linhas:"));
+        linhasField = new JTextField(5); // 5 colunas para o campo de texto
+        inputPanel.add(linhasField);
+
+        inputPanel.add(new JLabel("Número de Colunas:"));
+        colunasField = new JTextField(5);
+        inputPanel.add(colunasField);
+
+        mainPanel.add(inputPanel, BorderLayout.NORTH);
+
+        // --- Painel da Tabela (Centro do BorderLayout) ---
+        tablePanel = new JPanel(); // O layout será definido dinamicamente em gerarTabela()
+        JScrollPane scrollPane = new JScrollPane(tablePanel); // Adiciona um scroll caso a tabela seja grande
+        mainPanel.add(scrollPane, BorderLayout.CENTER);
+
+        // --- Painel dos Botões (Sul do BorderLayout com GridLayout) ---
+        JPanel buttonPanel = new JPanel(new GridLayout(1, 2, 10, 0)); // 1 linha, 2 colunas, 10px hgap, 0px vgap
+        JButton enviarButton = new JButton("Enviar");
+        JButton limparButton = new JButton("Limpar");
+
+        buttonPanel.add(enviarButton);
+        buttonPanel.add(limparButton);
+
+        mainPanel.add(buttonPanel, BorderLayout.SOUTH); // Adiciona o painel de botões ao Sul
+
+        // --- Ações dos Botões ---
+        enviarButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                gerarTabela();
+            }
+        });
+
+        limparButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                limparTabela();
+            }
+        });
+    }
+
+    // Método para gerar a tabela
+    private void gerarTabela() {
+        try {
+            int linhas = Integer.parseInt(linhasField.getText());
+            int colunas = Integer.parseInt(colunasField.getText());
+
+            if (linhas <= 0 || colunas <= 0) {
+                JOptionPane.showMessageDialog(this, "Por favor, insira números positivos para linhas e colunas.", "Erro de Entrada", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // Limpa o painel e a lista de labels antes de gerar uma nova tabela
+            tablePanel.removeAll();
+            labels.clear();
+
+            // Define o GridLayout para o painel da tabela dinamicamente
+            tablePanel.setLayout(new GridLayout(linhas, colunas, 5, 5)); // 5px de espaçamento entre células
+
+            for (int i = 0; i < linhas; i++) {
+                for (int j = 0; j < colunas; j++) {
+                    JLabel label = new JLabel("Célula (" + (i + 1) + "," + (j + 1) + ")", SwingConstants.CENTER);
+                    label.setBorder(BorderFactory.createLineBorder(Color.BLACK)); // Adiciona uma borda para visualização
+                    label.setOpaque(true); // Permite que a cor de fundo seja exibida
+                    label.setBackground(new Color(240, 240, 240)); // Cor de fundo suave
+
+                    labels.add(label); // Adiciona o JLabel ao ArrayList
+                    tablePanel.add(label); // Adiciona o JLabel ao painel da tabela
+                }
+            }
+
+            // Atualiza o painel para exibir os novos componentes
+            tablePanel.revalidate();
+            tablePanel.repaint();
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Por favor, insira números válidos para linhas e colunas.", "Erro de Entrada", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // Método para limpar a tabela
+    private void limparTabela() {
+        tablePanel.removeAll(); // Remove todos os componentes do painel da tabela
+        labels.clear(); // Limpa o ArrayList de JLabels
+        tablePanel.revalidate(); // Revalida o layout do painel
+        tablePanel.repaint(); // Redesenha o painel
+        linhasField.setText(""); // Limpa o campo de texto das linhas
+        colunasField.setText(""); // Limpa o campo de texto das colunas
+    }
+
+    public static void main(String[] args) {
+        // Garante que a GUI seja executada na Event Dispatch Thread (EDT)
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                new TableGeneratorGUI().setVisible(true);
+            }
+        });
+    }
+}

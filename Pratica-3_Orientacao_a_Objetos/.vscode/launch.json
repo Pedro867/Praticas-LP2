@@ -1,0 +1,23 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Aluno",
+            "request": "launch",
+            "mainClass": "Aluno",
+            "projectName": "Pratica3_b5594e3c"
+        },
+        {
+            "type": "java",
+            "name": "Teste",
+            "request": "launch",
+            "mainClass": "Teste",
+            "projectName": "Pratica3_b5594e3c"
+        },
+        "type",
+        "name",
+        "request",
+        "mainClass",
+        "projectName"
+    ]
+}

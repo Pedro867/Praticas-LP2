@@ -1,0 +1,23 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "ConexaoMaisSimples",
+            "request": "launch",
+            "mainClass": "ConexaoMaisSimples",
+            "projectName": "Pedroooooooooooo_2300a5d"
+        },
+        {
+            "type": "java",
+            "name": "ConexaoMaisSimples",
+            "request": "launch",
+            "mainClass": "ConexaoMaisSimples",
+            "projectName": "Pedroooooooooooo_87a263fb"
+        },
+        "type",
+        "name",
+        "request",
+        "mainClass",
+        "projectName"
+    ]
+}
